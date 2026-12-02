@@ -1,0 +1,15 @@
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\bin\Debug\net10.0\RectangleApplication.exe
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\bin\Debug\net10.0\RectangleApplication.deps.json
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\bin\Debug\net10.0\RectangleApplication.runtimeconfig.json
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\bin\Debug\net10.0\RectangleApplication.dll
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\bin\Debug\net10.0\RectangleApplication.pdb
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\RectangleApplication.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\RectangleApplication.AssemblyInfoInputs.cache
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\RectangleApplication.AssemblyInfo.cs
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\RectangleApplication.csproj.CoreCompileInputs.cache
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\RectangleApplication.sourcelink.json
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\RectangleApplication.dll
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\refint\RectangleApplication.dll
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\RectangleApplication.pdb
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\RectangleApplication.genruntimeconfig.cache
+C:\Users\in2dm3-v\Documents\Hanae el hasnaoui\SGE\test\RectangleApplication\obj\Debug\net10.0\ref\RectangleApplication.dll

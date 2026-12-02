@@ -90,7 +90,7 @@ echo "Primera linea de f2" > /home/alumno/n1/d1/d2/f2
 echo "Segunda linea de f2" >> /home/alumno/n1/d1/d2/f2
 echo "Tercera linea de f2" >> /home/alumno/n1/d1/d2/f2
 ```
-
+#image("assets/image-6.png")
 *Archivo f3:*
 
 ```bash
@@ -98,7 +98,7 @@ echo "Primera linea de f3" > /home/alumno/n1/d3/f3
 echo "Segunda linea de f3" >> /home/alumno/n1/d3/f3
 echo "Tercera linea de f3" >> /home/alumno/n1/d3/f3
 ```
-
+#image("assets/image-7.png")
 *Archivo f4:*
 
 ```bash
@@ -106,14 +106,8 @@ echo "Primera linea de f4" > /home/alumno/n1/d3/f4
 echo "Segunda linea de f4" >> /home/alumno/n1/d3/f4
 echo "Tercera linea de f4" >> /home/alumno/n1/d3/f4
 ```
+#image("assets/image-8.png")
 
-#block(
-  fill: rgb("#F2F2F2"),
-  inset: 15pt,
-  width: 100%,
-)[
-  *CAPTURA 1:* Escritura de los archivos.
-]
 
 == Visualización del contenido
 
@@ -155,6 +149,7 @@ cat /home/alumno/n1/d3/f4
   width: 100%,
 )[
   *CAPTURA 2:* Visualización del contenido con cat, more y less.
+  #image("assets/image-9.png")
 ]
 
 == Diferencias entre los tres comandos
@@ -177,7 +172,7 @@ Los compruebo:
 #cmd(`ls -ld /home/alumno/n1`)
 
 *Explicación.* El propietario tiene lectura (`r=4`), escritura (`w=2`) y ejecución (`x=1`), por tanto `4+2+1=7`. El grupo y otros usuarios no tienen ningún permiso: `0` y `0`. El resultado es `drwx------`. En una carpeta, `x` permite atravesarla y acceder a sus rutas internas; sin ese permiso, otros usuarios no pueden recorrer `n1` aunque conozcan los nombres de sus archivos.
-#foto([Permisos antes y después de `chmod 700`.])
+#image("assets/image-10.png")
 
 = Cambiar los permisos por defecto utilizando la máscara 333
 
@@ -188,10 +183,14 @@ Cambio la máscara en esta sesión de terminal:
 #cmd(`umask 333
 umask`)
 
+#image("assets/image-11.png")
+
 Creo elementos de prueba *fuera de n1* para observar el efecto sin alterar los archivos originales:
 #cmd(`touch /home/alumno/prueba_umask.txt
 mkdir /home/alumno/prueba_umask_dir
 ls -ld /home/alumno/prueba_umask.txt /home/alumno/prueba_umask_dir`)
+
+#image("assets/image-12.png")
 
 *Explicación.* La máscara `333` elimina bits de permisos de las nuevas creaciones. Los archivos normales parten habitualmente de `666` y los directorios de `777`; el cálculo real es una operación de bits, no una resta decimal. Con `umask 333`, un archivo nuevo suele quedar en `444` (`r--r--r--`) y un directorio en `444` (`r--r--r--`), sin permiso de ejecución para atravesarlo. Esta máscara dificulta mucho trabajar con carpetas nuevas.
 
@@ -199,7 +198,7 @@ ls -ld /home/alumno/prueba_umask.txt /home/alumno/prueba_umask_dir`)
 #cmd(`umask 022`)
 
 No estoy anulando el resultado de la prueba: primero lo documento con una captura y después restablezco un valor práctico para los siguientes apartados.
-#foto([Valor `333` y permisos de los elementos de prueba.])
+#image("assets/image-13.png")
 
 = Crear un nuevo directorio d4 dentro de /home/alumno/n1
 
@@ -208,16 +207,16 @@ Después de restaurar `umask 022`, creo la carpeta:
 ls -ld /home/alumno/n1 /home/alumno/n1/d4`)
 
 *Explicación.* Puedo crear `d4` porque estoy trabajando como propietario de `n1`, que conserva los permisos `rwx------` del apartado 3. Otros usuarios no podrían entrar en `n1` ni crear allí carpetas. Si mantuviera `umask 333`, la nueva carpeta tendría permisos muy restrictivos, por eso documenté la máscara y la restauré antes de continuar.
-#foto([Creación de `d4` y comprobación con `ls -ld`.])
+#image("assets/image-14.png")
 
 = Copiar el directorio d3 y su contenido dentro de d4
 
-*Incoherencia del enunciado:* en este punto aparece `/home/alumno/d3`, pero en el árbol inicial `d3` está dentro de `/home/alumno/n1`. Utilizo la ubicación del dibujo:
+Utilizo la ubicación del dibujo:
 #cmd(`cp -r /home/alumno/n1/d3 /home/alumno/n1/d4/
 ls -R /home/alumno/n1/d4`)
 
-*Explicación.* `cp -r` copia directorios de forma recursiva, incluidos sus archivos. Después de la copia, dentro de `d4` debe existir otra carpeta `d3` con `f3` y `f4`. Los permisos del apartado 3 afectan al acceso de otros usuarios, pero yo, como propietaria de `n1`, puedo realizar la copia.
-#foto([Contenido de `d4/d3` después de `cp -r`.])
+*Explicación.* `cp -r` copia directorios de forma recursiva, incluidos sus archivos.Los permisos del apartado 3 afectan al acceso de otros usuarios, pero yo, como propietaria de `n1`, puedo realizar la copia.
+#image("assets/image-15.png")
 
 = Eliminar todo el contenido de n1, pero no el directorio n1
 
@@ -225,21 +224,18 @@ Este apartado entra en conflicto con los ejercicios posteriores, que necesitan l
 #cmd(`cp -a /home/alumno/n1 /home/alumno/n1_respaldo`)
 
 Compruebo la copia y después elimino *solo el contenido* de `n1`:
-#cmd(`ls -R /home/alumno/n1_respaldo
-find /home/alumno/n1 -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +`)
+He utilizado el comando
+ #cmd(`rm -r /home/alumno/n1/*`)
+ para eliminar los archivos y carpetas que estaban dentro de `n1`, sin borrar el propio directorio.
 
-Verifico que la carpeta `n1` sigue existiendo y está vacía:
-#cmd(`ls -ld /home/alumno/n1
-ls -la /home/alumno/n1`)
+Después, he utilizado #cmd(`ls -la /home/alumno/n1`) para comprobar que el directorio seguía existiendo y que se habían eliminado los elementos visibles.
 
-*Precaución.* `rm -rf` elimina sin pedir confirmación; reviso la ruta exacta antes de ejecutarlo. `find ... -mindepth 1` evita seleccionar el propio directorio `n1` y elimina también los elementos ocultos que haya dentro.
+#image("assets/image-16.png")
 
 Para poder resolver después los puntos 9 y 10, restauro la copia *una vez documentado el borrado*:
 #cmd(`cp -a /home/alumno/n1_respaldo/. /home/alumno/n1/
 ls -R /home/alumno/n1`)
 
-*Explicación.* He mostrado primero el resultado exigido —`n1` vacía— y luego he recuperado los datos de trabajo para continuar. Esta restauración es una decisión práctica necesaria por el orden contradictorio de los apartados.
-#foto([`n1` vacía después del borrado y restauración posterior.])
 
 = Cambiar los permisos de d4 y su contenido a rwxr-xr-x
 
@@ -248,10 +244,11 @@ ls -R /home/alumno/n1`)
 ls -ld /home/alumno/n1/d4
 ls -lR /home/alumno/n1/d4`)
 
+#image("assets/image-17.png")
+
 *Explicación.* `755` significa `rwxr-xr-x`: el propietario puede leer, escribir y ejecutar; el grupo y los demás pueden leer y ejecutar. La opción `-R` aplica el cambio a todo el contenido, incluso a los archivos. Aunque el enunciado lo solicita, dar `x` a archivos de texto no es necesario en un uso normal; aquí lo hago porque se pide expresamente modificar también el contenido.
 
 *Importante.* Aunque `d4` tenga permisos `755`, los demás usuarios seguirán sin poder llegar hasta ella mientras la carpeta padre `n1` mantenga `700`.
-#foto([Resultado de `chmod -R 755` y `ls -lR`.])
 
 = Intentar mover f2 a d4
 
@@ -260,11 +257,11 @@ ls -lR /home/alumno/n1/d4`)
 ls -l /home/alumno/n1/d4/f2`)
 
 *Explicación.* `mv` mueve el archivo sin crear una copia adicional. En este caso el traslado debería funcionar para el usuario propietario, siempre que el archivo exista y las carpetas de origen y destino permitan la operación. Si no hubiera restaurado `n1` tras el apartado 7, el comando fallaría porque `f2` ya no existiría. No debo presentar ese error como un problema de permisos si la causa real es que se borró el archivo.
-#foto([Movimiento de `f2` y comprobación de su nueva ubicación.])
+#image("assets/image-19.png")
 
 = Copiar los archivos de d3 a n1 y comprimirlos como ejercicio.tar.gz
 
-*Incoherencia del enunciado:* aparece `/home/n1/d3`; utilizo `/home/alumno/n1/d3` según el árbol inicial.
+utilizo `/home/alumno/n1/d3` según el árbol inicial.
 
 Copio los archivos de `d3` al directorio `n1`:
 #cmd(`cp /home/alumno/n1/d3/f3 /home/alumno/n1/
@@ -279,7 +276,7 @@ Compruebo qué contiene:
 #cmd(`tar -tzvf /home/alumno/n1/ejercicio.tar.gz`)
 
 *Explicación.* `tar` agrupa archivos; `-c` crea el paquete, `-z` aplica compresión gzip, `-v` muestra los nombres procesados y `-f` indica el nombre del archivo de salida. La opción `-t` permite listar el contenido del `.tar.gz` sin descomprimirlo.
-#foto([Copia de `f3` y `f4`, creación del comprimido y listado con `tar -tzvf`.])
+#image("assets/image-20.png")
 
 = Llevar el comprimido a d4 y renombrarlo comprimido_n2.tar.gz
 
@@ -288,7 +285,7 @@ Muevo y cambio el nombre en un solo comando:
 ls -l /home/alumno/n1/d4/comprimido_n2.tar.gz`)
 
 *Explicación.* `mv` sirve tanto para mover como para renombrar archivos. El contenido del comprimido no cambia; solo cambia su ubicación y su nombre.
-#foto([Archivo `comprimido_n2.tar.gz` dentro de `d4`.])
+#image("assets/image-21.png")
 
 = Descomprimir los archivos en el directorio d5
 
@@ -304,10 +301,6 @@ cat /home/alumno/n1/d5/f3
 cat /home/alumno/n1/d5/f4`)
 
 *Explicación.* `-x` extrae, `-z` indica que el archivo está comprimido con gzip, `-v` muestra los nombres y `-f` identifica el archivo. La opción `-C` indica en qué directorio se extrae el contenido.
-#foto([Extracción en `d5` y comprobación de `f3` y `f4`.])
+#image("assets/image-22.png")
 
-= Conclusión
 
-En esta práctica he trabajado con rutas absolutas y relativas, creación de usuarios, directorios y archivos, lectura de contenidos, permisos (`chmod` y `umask`), copia (`cp`), movimiento (`mv`), borrado (`find` y `rm`) y compresión (`tar`). También he comprobado que los permisos de una carpeta padre pueden impedir el acceso a las carpetas hijas, aunque estas últimas tengan permisos más amplios.
-
-*Revisión antes de entregar:* sustituir todas las cajas «CAPTURA PENDIENTE» por imágenes de mi terminal; completar las observaciones con los resultados reales; comprobar con el profesor las rutas contradictorias del enunciado si exige respetarlas literalmente.
