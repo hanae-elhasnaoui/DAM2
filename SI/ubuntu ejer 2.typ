@@ -99,7 +99,7 @@ los dos grupos solicitados.
 
 #cmd(`sudo groupadd G4`)
 
-#foto([Captura de la creación de los grupos G3 y G4.])
+#image("assets/image-26.png")
 
 = Comprobar que se han creado los usuarios
 
@@ -115,7 +115,7 @@ los usuarios existen en el sistema.
 El comando muestra el identificador de cada usuario
 y los grupos a los que pertenece.
 
-#foto([Captura de la comprobación de los tres usuarios.])
+#image("assets/image-27.png")
 
 = Incluir los usuarios en los grupos
 
