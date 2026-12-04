@@ -27,4 +27,16 @@
     <string name="invalid_username">Not a valid username</string>
     <string name="invalid_password">Password must be >5 characters</string>
     <string name="login_failed">"Login failed"</string>
+
+    <string name="titulo_registro">Crear cuenta</string>
+    <string name="foto_perfil">Foto de perfil</string>
+    <string name="nombre">Nombre</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="email">Correo electrónico</string>
+    <string name="fecha_nacimiento">Fecha de nacimiento</string>
+    <string name="confirmar_password">Confirmar contraseña</string>
+    <string name="aceptar_condiciones">Acepto las condiciones</string>
+    <string name="guardar">Guardar</string>
+    <string name="volver">Volver</string>
+    <string name="titledia">Seleccionar foto</string>
 </resources>
