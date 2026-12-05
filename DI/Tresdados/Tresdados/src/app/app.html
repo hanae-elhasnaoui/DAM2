@@ -1,0 +1,25 @@
+<button (click)="tirarDados()">Tirar dados</button>
+<div>
+@for (item of dadosarray; track $index) {
+  <app-dados [numb]="item"></app-dados>
+}
+
+</div>
+
+@if (haTirado) {
+  
+
+    @if (comprobarDados()==true) {
+      <p>Has ganado</p>
+    }@else {
+    <p>Has perdido</p>
+  
+  }
+}
+
+@for (item of numeros; track item) {
+  <p>
+    Porcentaje del {{ item }}:
+    {{ calcularPorcentaje(item) | percent:'1.1-1' }}
+  </p>
+}

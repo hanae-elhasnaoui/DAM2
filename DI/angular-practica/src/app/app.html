@@ -1,0 +1,39 @@
+<h1>Hola , {{ nombre }}</h1>
+<p > Edad: {{ edad }}</p>
+<p>Dentro de 5 anos : {{ edad + 5 }}</p>
+<button (click)="edad=edad+1">Aumentar edad</button>
+<p>Total con for con let {{ sumarSueldo() }}</p>
+<p>Total con for {{ sumarSueldo2() }}</p>
+<p>Total con forEach {{ sumarSueldo3() }}</p>
+
+@if (edad < 18) {
+  <p>Es menor de edad</p>
+} @else if (edad<=99) {
+  <p>Es mayor de edad</p>
+} @else {
+  <p>ERROR</p>
+}
+
+
+<ul>
+  @for (s of sueldo ; track $index ){
+    <li> Sueldo {{$index+1 }} : {{ s }}</li>
+  }@empty {
+    <li>No hay sueldos</li>
+  }
+</ul>
+
+<button (click)="borrarSueldo()"> borrar sueldo</button>
+<button (click)="anadirSueldo((500))">anadir sueldo 500</button>
+<input type="number" #nuevosueldo placeholder="introduce un sueldo"> 
+<button (click)="anadirSueldo(nuevosueldo.valueAsNumber)"> anadir sueldo</button>
+@if(mensajeError !== ''){
+ <p>{{ mensajeError }}</p> 
+}
+@if (ultimoBorrado !== undefined) {
+  <p>Último sueldo borrado: {{ ultimoBorrado }} €</p>
+} @else {
+  <p>No hay un sueldo borrado para mostrar</p>
+}
+
+<app-heroe></app-heroe>
