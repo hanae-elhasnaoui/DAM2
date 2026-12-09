@@ -1,0 +1,23 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<h1>Tienda de productos</h1>
+<div class="pro">
+  @for (item of prodctos(); track $index) {
+    <h3>{{ item.nombre }}</h3>
+    <table>
+      <tr>
+        <th>Color</th>
+        <th>Precio</th>
+        <th>Stock</th>
+      </tr>
+      
+        @for (variente of item.variantes; track $index) {
+          <tr>
+          <td>{{ variente.color }}</td>
+          <td>{{ variente.precio }}</td>
+          <td>{{ variente.stock }}</td>
+          </tr>
+        }
+      
+    </table>
+  }
+</div>

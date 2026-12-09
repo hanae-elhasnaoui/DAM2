@@ -1,0 +1,21 @@
+<br><br>
+<button [ngClass]="activo ?'activo' : 'inactivo' " (click)="BorrarPrimero()">Borrar primero</button>
+<button (click)="BorrarUltimo()">Borrar último</button>
+<button (click)="BorrarTodos()">Borrar todos</button>
+
+@if (heroeborado != '') {
+  <p>HEROE BORRADO {{ heroeborado }}</p>
+} @else if (heroeborado == '') {
+  <p>No has borrado nada</p>
+}@else {
+  <p>En cualquier otro caso</p>
+}
+
+<ol>
+  @for (heroe of heroes; track $index) {
+    <li>{{ heroe }}</li>
+  }
+</ol>
+<p [ngClass]="estado">
+  Mensaje de {{ estado }}
+</p>

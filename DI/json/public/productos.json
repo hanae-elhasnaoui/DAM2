@@ -1,0 +1,54 @@
+
+[
+  {
+    "id": 1,
+    "nombre": "Portátil",
+    "categoria": "Informática",
+    "variantes": [
+      {
+        "color": "Negro",
+        "precio": 750,
+        "stock": 5
+      },
+      {
+        "color": "Gris",
+        "precio": 800,
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Teclado",
+    "categoria": "Accesorios",
+    "variantes": [
+      {
+        "color": "Blanco",
+        "precio": 45,
+        "stock": 10
+      },
+      {
+        "color": "Negro",
+        "precio": 50,
+        "stock": 3
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Auriculares",
+    "categoria": "Audio",
+    "variantes": [
+      {
+        "color": "Rojo",
+        "precio": 60,
+        "stock": 0
+      },
+      {
+        "color": "Azul",
+        "precio": 65,
+        "stock": 8
+      }
+    ]
+  }
+]
