@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hibernate-configuration>
+	<session-factory>
+		<!-- 1. Conexión a tu base de datos MySQL -->
+		<property name="hibernate.connection.driver_class">
+			com.mysql.cj.jdbc.Driver</property>
+		<property name="hibernate.connection.url">
+			jdbc:mysql://10.5.10.26:3306/empresa</property>
+		<property name="hibernate.connection.username">ikaslea</property>
+		<property name="hibernate.connection.password">Elorrieta00</property>
+
+		<!-- 2. Mostrar las consultas SQL en la consola de Eclipse -->
+		<property name="hibernate.show_sql">true</property>
+		<property name="hibernate.format_sql">true</property>
+
+		<!-- 3. Crear o actualizar tablas automáticamente -->
+		<property name="hibernate.hbm2ddl.auto">update</property>
+
+		<!-- 4. Tus clases Java (Entidades) -->
+		<!-- Si el paquete es ejercico.modelo: -->
+		<mapping class="ejercico.modelo.Departamento" />
+		<mapping class="ejercico.modelo.Empleado" />
+
+	
+
+	</session-factory>
+</hibernate-configuration>

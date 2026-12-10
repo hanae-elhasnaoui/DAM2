@@ -1,15 +1,5 @@
-#set page(
-  paper: "a4",
-  margin: 2cm,
-  numbering: "1",
-)
-
-#set text(
-  font: "Liberation Sans",
-  size: 11pt,
-  lang: "es",
-)
-
+#set page(paper: "a4", margin: 2cm, numbering: "1")
+#set text(font: "Liberation Sans", size: 11pt, lang: "es")
 #set par(justify: true)
 #set heading(numbering: "1.")
 
@@ -111,7 +101,7 @@ Creo los ocho usuarios de la empresa.
 
 #cmd(`sudo adduser Iker`)
 
-#cmd(`sudo adduser Jonsu`)
+#cmd(`sudo adduser Jon`)
 
 == Diseñadores gráficos
 
@@ -152,44 +142,44 @@ Asigno cada usuario a su departamento.
 
 #cmd(`sudo usermod -aG direccion Naiara`)
 
+#image("assets/image-31.png")
+
 Compruebo la pertenencia a los grupos.
 
-#cmd(`id Iker.Elorrieta`)
+#cmd(`id Iker`)
 
-#cmd(`id Ainara.Elorrieta`)
+#cmd(`id Ainara`)
 
-#foto([Captura 4: Asignación de grupos.])
-
+#image("assets/image-32.png")
 = Contraseñas Samba
 
 Creo las contraseñas necesarias para acceder
 a los recursos compartidos.
 
-#cmd(`sudo smbpasswd -a Iker.Elorrieta`)
+#cmd(`sudo smbpasswd -a Iker`)
 
-#cmd(`sudo smbpasswd -a Jon.Elorrieta`)
+#cmd(`sudo smbpasswd -a Jon`)
 
-#cmd(`sudo smbpasswd -a Josu.Elorrieta`)
+#cmd(`sudo smbpasswd -a Josu`)
 
-#cmd(`sudo smbpasswd -a Kepa.Elorrieta`)
+#cmd(`sudo smbpasswd -a Kepa`)
 
-#cmd(`sudo smbpasswd -a Nerea.Elorrieta`)
+#cmd(`sudo smbpasswd -a Nerea`)
 
-#cmd(`sudo smbpasswd -a Endika.Elorrieta`)
+#cmd(`sudo smbpasswd -a Endika`)
 
-#cmd(`sudo smbpasswd -a Ainara.Elorrieta`)
+#cmd(`sudo smbpasswd -a Ainara`)
 
-#cmd(`sudo smbpasswd -a Naiara.Elorrieta`)
+#cmd(`sudo smbpasswd -a Naiara`)
 
-#foto([Captura 5: Configuración de contraseñas Samba.])
-
+#image("assets/image-33.png")
 = Creación de directorios
 
 Creo los directorios que se van a compartir.
 
 #cmd(`sudo mkdir -p /srv/samba/publico`)
 
-#cmd(`sudo mkdir -p /srv/samba/Consulta_Documentos_`)
+#cmd(`sudo mkdir -p /srv/samba/Consulta_Documentos`)
 
 #cmd(`sudo mkdir -p /srv/samba/direccion`)
 
@@ -199,7 +189,7 @@ Compruebo los directorios.
 
 #cmd(`ls -l /srv/samba`)
 
-#foto([Captura 6: Directorios creados.])
+#image("assets/image-34.png")
 
 = Recurso compartido publico
 
@@ -244,27 +234,25 @@ desde una dirección IP determinada.
 La IP indicada es un ejemplo y debe
 sustituirse por la del equipo que se
 quiera bloquear.
-
-#foto([Captura 7: Configuración de publico.])
-
-= Recurso Consulta_Documentos_
+#image("assets/image-36.png")
+= Recurso Consulta_Documentos
 
 Este recurso permite consultar documentos,
 pero no modificarlos.
 
 Configuro el directorio.
 
-#cmd(`sudo chmod 755 /srv/samba/Consulta_Documentos_`)
+#cmd(`sudo chmod 755 /srv/samba/Consulta_Documentos`)
 
 Creo un archivo de prueba.
 
-#cmd(`sudo touch /srv/samba/Consulta_Documentos_/calendario.txt`)
+#cmd(`sudo touch /srv/samba/Consulta_Documentos/calendario.txt`)
 
 Añado el siguiente bloque a `smb.conf`:
 
 ``` ini
-[Consulta_Documentos_]
-   path = /srv/samba/Consulta_Documentos_
+[consulta_documentos]
+   path = /srv/samba/consulta_documentos
    browseable = yes
    read only = yes
    guest ok = no
@@ -274,7 +262,7 @@ Añado el siguiente bloque a `smb.conf`:
 La opción `read only = yes` permite
 consultar los documentos sin modificarlos.
 
-#foto([Captura 8: Configuración de Consulta_Documentos_.])
+#image("assets/image-37.png")
 
 = Carpetas privadas de Dirección
 
@@ -287,9 +275,9 @@ del departamento de Dirección.
 
 Asigno cada carpeta a su propietario.
 
-#cmd(`sudo chown Ainara.Elorrieta:direccion /srv/samba/direccion/Ainara`)
+#cmd(`sudo chown Ainara:direccion /srv/samba/direccion/Ainara`)
 
-#cmd(`sudo chown Naiara.Elorrieta:direccion /srv/samba/direccion/Naiara`)
+#cmd(`sudo chown Naiara:direccion /srv/samba/direccion/Naiara`)
 
 Asigno permisos `700`.
 
@@ -328,7 +316,7 @@ los recursos en la exploración de red.
 La opción `valid users` limita el acceso
 al usuario indicado.
 
-#foto([Captura 9: Carpetas privadas de Dirección.])
+
 
 = Recurso compartido Programadores
 
@@ -357,9 +345,9 @@ Creo las carpetas personales.
 
 Asigno los propietarios.
 
-#cmd(`sudo chown Iker.Elorrieta:programadores /srv/samba/programadores/Iker`)
+#cmd(`sudo chown Iker:programadores /srv/samba/programadores/Iker`)
 
-#cmd(`sudo chown Jon.Elorrieta:programadores /srv/samba/programadores/Jon`)
+#cmd(`sudo chown Jon:programadores /srv/samba/programadores/Jon`)
 
 Configuro los permisos privados.
 
@@ -384,14 +372,13 @@ el directorio general y las carpetas ajenas.
 Cada trabajador puede escribir únicamente
 en su carpeta personal.
 
-#foto([Captura 10: Recurso Programadores.])
-
+#image("assets/image-39.png")
 = Comprobación de Samba
 
 Compruebo que la configuración es válida.
 
 #cmd(`testparm`)
-
+#image("assets/image-41.png")
 Reinicio el servicio.
 
 #cmd(`sudo systemctl restart smbd`)
@@ -400,7 +387,7 @@ Compruebo su estado.
 
 #cmd(`sudo systemctl status smbd`)
 
-#foto([Captura 11: Comprobación de Samba.])
+#image("assets/image-42.png")
 
 = Pruebas de funcionamiento
 
@@ -412,9 +399,9 @@ Instalo `smbclient` si es necesario.
 
 Consulto los recursos.
 
-#cmd(`smbclient -L localhost -U Iker.Elorrieta`)
+#cmd(`smbclient -L localhost -U Iker`)
 
-#foto([Captura 12: Lista de recursos compartidos.])
+#image("assets/image-43.png")
 
 == Comprobar publico
 
@@ -436,7 +423,7 @@ Compruebo los permisos de la carpeta creada.
 
 #foto([Captura 13: Prueba de escritura en publico.])
 
-== Comprobar Consulta_Documentos_
+== Comprobar Consulta_Documentos
 
 Accedo al recurso.
 
