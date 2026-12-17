@@ -287,7 +287,7 @@ Asigno permisos `700`.
 
 Estos permisos permiten el acceso completo
 al propietario y bloquean a los demás usuarios.
-
+#image("assets/image-49.png")
 Añado los recursos a `smb.conf`:
 
 ``` ini
@@ -296,7 +296,7 @@ Añado los recursos a `smb.conf`:
    browseable = no
    read only = no
    guest ok = no
-   valid users = Ainara.Elorrieta
+   valid users = Ainara
    create mask = 0600
    directory mask = 0700
 
@@ -305,7 +305,7 @@ Añado los recursos a `smb.conf`:
    browseable = no
    read only = no
    guest ok = no
-   valid users = Naiara.Elorrieta
+   valid users = Naiara
    create mask = 0600
    directory mask = 0700
 ```
@@ -407,7 +407,7 @@ Consulto los recursos.
 
 Accedo al recurso con un usuario autorizado.
 
-#cmd(`smbclient //localhost/publico -U Iker.Elorrieta`)
+#cmd(`smbclient //localhost/publico -U Iker`)
 
 Dentro de `smbclient` ejecuto:
 
@@ -416,18 +416,18 @@ mkdir prueba_iker
 ls
 exit
 ```
-
+#image("assets/image-44.png")
 Compruebo los permisos de la carpeta creada.
 
 #cmd(`ls -ld /srv/samba/publico/prueba_iker`)
 
-#foto([Captura 13: Prueba de escritura en publico.])
+#image("assets/image-46.png")
 
 == Comprobar Consulta_Documentos
 
 Accedo al recurso.
 
-#cmd(`smbclient //localhost/Consulta_Documentos_ -U Iker.Elorrieta`)
+#cmd(`smbclient //localhost/Consulta_Documentos -U Iker`)
 
 Intento crear una carpeta.
 
@@ -438,49 +438,32 @@ exit
 
 El servidor debe rechazar la escritura.
 
-#foto([Captura 14: Prueba de solo lectura.])
+#image("assets/image-47.png")
 
 == Comprobar Dirección
 
 Pruebo el acceso con la propietaria.
 
-#cmd(`smbclient //localhost/Ainara$ -U Ainara.Elorrieta`)
+#cmd(`smbclient //localhost/Ainara$ -U Ainara`)
 
 Después intento acceder con otra usuaria.
 
-#cmd(`smbclient //localhost/Ainara$ -U Naiara.Elorrieta`)
+#cmd(`smbclient //localhost/Ainara$ -U Naiara`)
 
 El segundo acceso debe ser rechazado.
-
-#foto([Captura 15: Pruebas de acceso a Dirección.])
+#image("assets/image-50.png")
 
 == Comprobar Programadores
 
 Pruebo el acceso con un programador.
 
-#cmd(`smbclient //localhost/Programadores -U Iker.Elorrieta`)
+#cmd(`smbclient //localhost/Programadores -U Iker`)
 
 Después intento acceder con un usuario
 de otro departamento.
 
-#cmd(`smbclient //localhost/Programadores -U Josu.Elorrieta`)
+#cmd(`smbclient //localhost/Programadores -U Josu`)
 
 El segundo acceso debe ser rechazado.
 
-#foto([Captura 16: Pruebas del recurso Programadores.])
-
-= Conclusión
-
-En esta práctica he trabajado con Samba
-para configurar recursos compartidos en Linux.
-
-He creado usuarios y grupos, asignado
-permisos y configurado diferentes recursos.
-
-También he preparado carpetas privadas
-y restricciones de acceso según
-los departamentos de la empresa.
-
-Finalmente, las pruebas permiten comprobar
-si la configuración cumple los requisitos
-del enunciado.
+#image("assets/image-51.png")

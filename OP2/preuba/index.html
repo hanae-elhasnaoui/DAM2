@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>elena.vargas • Perfil estilo Instagram</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-wrapper">
+    <article class="ig-card" aria-labelledby="ig-username">
+      <!-- Barra superior estilo Instagram -->
+      <header class="ig-topbar">
+        <div class="ig-username-row">
+          <h1 id="ig-username" class="ig-username">elena.vargas</h1>
+          <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Cuenta verificada" role="img">
+            <circle cx="12" cy="12" r="10" fill="#0095f6" />
+            <path d="M9.5 12.4l1.8 1.8 3.7-4.1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="ig-topbar-tag">Perfil</span>
+      </header>
+
+      <!-- Cabecera de perfil: avatar con aro + estadísticas -->
+      <section class="ig-profile-header" aria-label="Información principal del perfil">
+        <div class="ig-avatar-ring">
+          <div class="ig-avatar" role="img" aria-label="Foto de perfil de Elena Vargas">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="40" cy="30" r="14" fill="currentColor" />
+              <path d="M16 68C16 54.7452 26.7452 44 40 44C53.2548 44 64 54.7452 64 68" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+
+        <dl class="ig-stats">
+          <div class="ig-stat">
+            <dd class="ig-stat-value">24</dd>
+            <dt class="ig-stat-label">publicaciones</dt>
+          </div>
+          <div class="ig-stat">
+            <dd class="ig-stat-value" id="followers-count">148</dd>
+            <dt class="ig-stat-label">seguidores</dt>
+          </div>
+          <div class="ig-stat">
+            <dd class="ig-stat-value">192</dd>
+            <dt class="ig-stat-label">seguidos</dt>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Nombre y biografía -->
+      <section class="ig-bio">
+        <p class="ig-display-name">Elena Vargas</p>
+        <p class="ig-category">Desarrolladora Frontend &amp; Diseñadora UI</p>
+        <p class="ig-bio-text">
+          Creando interfaces web limpias y rápidas.<br />
+          HTML · CSS · JavaScript · Diseño UI/UX<br />
+          Madrid, España
+        </p>
+        <a class="ig-link" href="#ig-username">elenavargas.dev</a>
+      </section>
+
+      <!-- Botones de acción estilo Instagram -->
+      <div class="ig-actions">
+        <button
+          type="button"
+          id="follow-btn"
+          class="ig-btn ig-btn-primary"
+          aria-pressed="false"
+        >
+          Seguir
+        </button>
+        <button
+          type="button"
+          id="message-btn"
+          class="ig-btn ig-btn-secondary"
+          aria-expanded="false"
+          aria-controls="dm-box"
+        >
+          Mensaje
+        </button>
+      </div>
+
+      <!-- Caja rápida de mensaje -->
+      <form id="dm-box" class="ig-dm-box" hidden>
+        <input
+          type="text"
+          id="dm-input"
+          class="ig-dm-input"
+          placeholder="Escribe un mensaje para Elena..."
+          aria-label="Escribe un mensaje para Elena"
+        />
+        <button type="submit" class="ig-dm-send">Enviar</button>
+      </form>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+      <!-- Historias destacadas -->
+      <section class="ig-highlights" aria-label="Historias destacadas">
+        <div class="highlight-item">
+          <div class="highlight-circle highlight-1">UI</div>
+          <span class="highlight-label">Diseño</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-circle highlight-2">JS</div>
+          <span class="highlight-label">Código</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-circle highlight-3">CSS</div>
+          <span class="highlight-label">Estilos</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-circle highlight-4">Setup</div>
+          <span class="highlight-label">Setup</span>
+        </div>
+      </section>
+
+      <!-- Pestaña de publicaciones -->
+      <div class="ig-tabs" role="tablist" aria-label="Secciones del perfil">
+        <div class="ig-tab is-active" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="14" y="3" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="3" y="14" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="14" y="14" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <span>Publicaciones</span>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de publicaciones 3x2 -->
+      <section class="ig-grid" aria-label="Publicaciones recientes">
+        <div class="ig-post post-1"><span>Sistema de diseño</span></div>
+        <div class="ig-post post-2"><span>Landing UI</span></div>
+        <div class="ig-post post-3"><span>Animaciones CSS</span></div>
+        <div class="ig-post post-4"><span>App móvil</span></div>
+        <div class="ig-post post-5"><span>Tipografía</span></div>
+        <div class="ig-post post-6"><span>Portfolio 2026</span></div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

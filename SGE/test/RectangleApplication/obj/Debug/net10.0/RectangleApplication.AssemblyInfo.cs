@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RectangleApplication")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8eef132b129a22fe3405a11ba7ac857445f8615e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7bf8be033cd5e2a005e7528e16d43bad7a8a6c4a")]
 [assembly: System.Reflection.AssemblyProductAttribute("RectangleApplication")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RectangleApplication")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
