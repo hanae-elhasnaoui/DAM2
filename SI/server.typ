@@ -467,3 +467,82 @@ de otro departamento.
 El segundo acceso debe ser rechazado.
 
 #image("assets/image-51.png")
+
+
+// Sección para añadir al final del informe Samba.
+// Sustituye los marcadores de capturas por tus imágenes reales.
+
+= Configuración de red y acceso a Samba desde Windows
+
+== Configuración de los adaptadores de red
+
+Para permitir la comunicación entre el equipo físico (Windows) y Ubuntu Server, se configuraron dos adaptadores en VMware:
+
+- *NAT (VMnet8):* conexión del servidor a la red externa.
+- *Host-Only (VMnet1):* red privada entre el equipo físico y la máquina virtual.
+
+== Asignación de una dirección IP estática
+
+Se editó el archivo `/etc/netplan/00-installer-config.yaml` para mantener `ens33` con DHCP y asignar a `ens37` la dirección fija `172.16.1.10/24`.
+
+```yaml
+# This is the network config written by 'subiquity'
+network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: 00:0c:29:73:af:8b
+      set-name: ens33
+    ens37:
+      dhcp4: false
+      addresses:
+        - 172.16.1.10/24
+```
+
+Para validar y aplicar la configuración:
+
+```bash
+sudo netplan generate
+sudo netplan try 
+ip -br a
+```
+
+La comprobación final mostró:
+
+```text
+ens33  UP  192.168.200.131/24
+ens37  UP  172.16.1.10/24
+```
+#image("assets/image-54.png")
+
+La interfaz `ens33` utiliza NAT con DHCP y `ens37` utiliza Host-Only con IP estática.
+
+== Prueba de conectividad desde Windows
+
+Desde CMD en el equipo físico se ejecutó:
+
+```cmd
+ping 172.16.1.10
+```
+
+#image("assets/image-53.png")
+
+== Acceso a Samba desde el equipo físico
+
+Desde el Explorador de archivos de Windows se accedió a la ruta:
+
+```text
+\\172.16.1.10\consulta_documentos
+```
+#image("assets/image-52.png")
+La carpeta compartida se abrió correctamente desde Windows. Esto confirma que el servicio Samba es accesible desde el equipo físico mediante la IP estática del servidor.
+
+== Conclusión
+
+Se ha configurado correctamente una conexión Host-Only entre Windows y Ubuntu Server, manteniendo un adaptador NAT adicional. La conectividad y el acceso a la carpeta compartida `consulta_documentos` se comprobaron satisfactoriamente.
+
+// Capturas recomendadas: VMware VMnet1/VMnet8, archivo Netplan,
+// salida de «ip -br a», ping desde Windows y carpeta abierta en el Explorador.
